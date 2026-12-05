@@ -1890,6 +1890,56 @@
         openingScreen.append(burst);
         window.setTimeout(() => burst.remove(), 1500);
       }
+      let invitationOpened = false;
+      let autoScrollFrame = null;
+      let previousScrollFrameTime = null;
+      let autoScrollPosition = 0;
+      let previousScrollBehavior = null;
+      function scrollInvitationDown(timestamp) {
+        if (previousScrollFrameTime === null) {
+          previousScrollFrameTime = timestamp;
+        }
+        const elapsed = Math.min((timestamp - previousScrollFrameTime) / 1000, 0.1);
+        previousScrollFrameTime = timestamp;
+        const scrollingElement =
+          document.scrollingElement || document.documentElement;
+        const maxScroll = Math.max(
+          0,
+          scrollingElement.scrollHeight - window.innerHeight,
+        );
+        autoScrollPosition = Math.min(
+          autoScrollPosition + elapsed * 45,
+          maxScroll,
+        );
+        scrollingElement.scrollTop = Math.round(autoScrollPosition);
+        if (autoScrollPosition >= maxScroll) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollFrame = window.requestAnimationFrame(scrollInvitationDown);
+      }
+      function startAutoScroll() {
+        if (!invitationOpened || autoScrollFrame !== null) return;
+        const scrollingElement =
+          document.scrollingElement || document.documentElement;
+        autoScrollPosition = scrollingElement.scrollTop;
+        previousScrollBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = "auto";
+        previousScrollFrameTime = null;
+        autoScrollFrame = window.requestAnimationFrame(scrollInvitationDown);
+      }
+      function stopAutoScroll() {
+        if (autoScrollFrame !== null) {
+          window.cancelAnimationFrame(autoScrollFrame);
+        }
+        autoScrollFrame = null;
+        previousScrollFrameTime = null;
+        if (previousScrollBehavior !== null) {
+          document.documentElement.style.scrollBehavior =
+            previousScrollBehavior;
+          previousScrollBehavior = null;
+        }
+      }
       function openInvitation() {
         if (openingScreen.classList.contains("open")) return;
         openingScreen.classList.add("open");
@@ -1898,17 +1948,29 @@
         revealSaveHeroIfVisible();
         void setMusicEnabled(true);
         const invitation = document.querySelector("#invitation");
-        invitation.scrollIntoView({
-          behavior: reducedMotion ? "instant" : "smooth",
-          block: "start",
-        });
         window.setTimeout(() => {
           openingScreen.remove();
           invitation.scrollIntoView({ behavior: "instant", block: "start" });
+          invitationOpened = true;
+          startAutoScroll();
         }, reducedMotion ? 0 : 900);
       }
       document.querySelector(".seal").addEventListener("click", openInvitation);
       document.querySelector(".open-button").addEventListener("click", openInvitation);
+      document.addEventListener("click", (event) => {
+        if (
+          !invitationOpened ||
+          (event.target instanceof Element &&
+            event.target.closest(".open-button, .seal"))
+        ) {
+          return;
+        }
+        if (autoScrollFrame === null) {
+          startAutoScroll();
+        } else {
+          stopAutoScroll();
+        }
+      });
       const openingNames = [...document.querySelectorAll(".opening-name")];
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const nameTexts = openingNames.map((name) => name.textContent.trim());
