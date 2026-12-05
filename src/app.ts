@@ -26,10 +26,10 @@ app.use(
 app.use("/api", apiRouter);
 app.get("/", (_request, response) => {
   response.render("index", {
-    title: "Thomas and Beatrice Wedding Invitation",
-    partnerOne: "Thomas",
-    partnerTwo: "Beatrice",
-    weddingDate: "August 8, 2027",
+    title: "Jayashree (Vaishali) and Nikhil Wedding Invitation",
+    partnerOne: "Jayashree (Vaishali)",
+    partnerTwo: "Nikhil",
+    weddingDate: "December 28, 2026",
   });
 });
 app.use(

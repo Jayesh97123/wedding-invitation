@@ -451,6 +451,9 @@
         bottom: 19px;
         width: 44px;
         height: 44px;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(.85);
         border-radius: 50%;
         border: 1px solid #fff;
         background: #594675;
@@ -458,6 +461,12 @@
         z-index: 5;
         cursor: pointer;
         box-shadow: 0 4px 16px #34224433;
+        transition: opacity .25s ease, transform .25s ease, visibility .25s;
+      }
+      .music.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
       }
       .music.on {
         animation: spin 6s linear infinite;
@@ -1337,16 +1346,6 @@
       }
       .purple-panel > * { position: relative; z-index: 1; }
       .ceremony-card { min-height: 890px; padding: 34px 42px 38px; }
-      .parents {
-        display: grid;
-        grid-template-columns: 1fr 1px 1fr;
-        align-items: center;
-        gap: 19px;
-        font: 600 14px/1.7 var(--serif);
-      }
-      .parents div { display: grid; }
-      .parents small { margin-bottom: 3px; font-size: 12px; font-weight: 400; }
-      .parents-divider { height: 55px; background: #ffffff88; }
       .ceremony-invite { margin: 27px 0 23px; font: 600 19px/1.6 var(--serif); }
       .full-names { margin: 0 -15px 41px; font: 400 clamp(29px, 5vw, 43px)/1.15 var(--serif); }
       .full-names span { display: block; margin: 23px 0; font-style: italic; font-size: 25px; }
@@ -1716,10 +1715,11 @@
     <main class="page" id="invitation">
   {{> invitation-content}}
 </main>
+    <audio id="invitationSong" src="/audio/kudmayi.mp3" preload="auto" loop></audio>
     <button class="music" id="music" aria-label="Toggle music" aria-pressed="false">♫</button>
     <div class="toast" id="toast"></div>
     <script>
-      const target = new Date("2027-08-08T19:00:00");
+      const target = new Date("2026-12-28T12:20:00");
       function tick() {
         let s = Math.max(0, Math.floor((target - Date.now()) / 1000)),
           v = [
@@ -1893,12 +1893,18 @@
       function openInvitation() {
         if (openingScreen.classList.contains("open")) return;
         openingScreen.classList.add("open");
+        document.querySelector("#music").classList.add("visible");
         createOpeningBurst();
         revealSaveHeroIfVisible();
         void setMusicEnabled(true);
+        const invitation = document.querySelector("#invitation");
+        invitation.scrollIntoView({
+          behavior: reducedMotion ? "instant" : "smooth",
+          block: "start",
+        });
         window.setTimeout(() => {
           openingScreen.remove();
-          window.scrollTo(0, 0);
+          invitation.scrollIntoView({ behavior: "instant", block: "start" });
         }, reducedMotion ? 0 : 900);
       }
       document.querySelector(".seal").addEventListener("click", openInvitation);
@@ -1929,63 +1935,23 @@
       }
       async function setMusicEnabled(shouldPlay) {
         const button = document.querySelector("#music");
+        const song = document.querySelector("#invitationSong");
         if (button.classList.contains("on") === shouldPlay) return;
-        if (!window.inviteAudio) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            toast("Audio is not supported in this browser.");
+        if (shouldPlay) {
+          try {
+            await song.play();
+          } catch {
+            toast("Could not start music in this browser.");
             return;
           }
-          const ctx = new AudioContextClass();
-          const master = ctx.createGain();
-          master.gain.value = 0;
-          master.connect(ctx.destination);
-          window.inviteAudio = { ctx, master, timer: null, step: 0 };
-        }
-        const audio = window.inviteAudio;
-        try {
-          await audio.ctx.resume();
-        } catch {
-          toast("Could not start music in this browser.");
-          return;
-        }
-        if (shouldPlay) {
           button.classList.add("on");
           button.setAttribute("aria-pressed", "true");
-          audio.master.gain.setTargetAtTime(0.55, audio.ctx.currentTime, 0.5);
-          if (audio.timer === null) {
-            const melody = [
-              523.25, 659.25, 783.99, 659.25,
-              587.33, 698.46, 880, 698.46,
-              523.25, 659.25, 783.99, 1046.5,
-              880, 783.99, 659.25, 587.33,
-            ];
-            const playNextNote = () => {
-              const now = audio.ctx.currentTime;
-              const oscillator = audio.ctx.createOscillator();
-              const envelope = audio.ctx.createGain();
-              oscillator.type = "sine";
-              oscillator.frequency.value = melody[audio.step % melody.length];
-              envelope.gain.setValueAtTime(0.0001, now);
-              envelope.gain.exponentialRampToValueAtTime(0.12, now + 0.035);
-              envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
-              oscillator.connect(envelope);
-              envelope.connect(audio.master);
-              oscillator.start(now);
-              oscillator.stop(now + 0.5);
-              audio.step += 1;
-            };
-            playNextNote();
-            audio.timer = window.setInterval(playNextNote, 520);
-          }
           toast("Music is on");
           return;
         }
         button.classList.remove("on");
         button.setAttribute("aria-pressed", "false");
-        audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.35);
-        window.clearInterval(audio.timer);
-        audio.timer = null;
+        song.pause();
         toast("Music is off");
       }
       const musicButton = document.querySelector("#music");
