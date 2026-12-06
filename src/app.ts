@@ -1,8 +1,33 @@
+import { isIP } from "node:net";
 import path from "node:path";
-import express, { type ErrorRequestHandler } from "express";
+import express, { type ErrorRequestHandler, type Request } from "express";
 import { engine } from "express-handlebars";
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 import apiRouter from "./routes/api.routes.js";
+
+function getClientIp(request: Request): string {
+  const netlifyIp = request.headers["x-nf-client-connection-ip"];
+  if (typeof netlifyIp === "string" && isIP(netlifyIp.trim())) {
+    return netlifyIp.trim();
+  }
+
+  const forwardedFor = request.headers["x-forwarded-for"];
+  const rawForwarded = Array.isArray(forwardedFor)
+    ? forwardedFor[0]
+    : forwardedFor;
+  if (typeof rawForwarded === "string") {
+    const firstIp = rawForwarded.split(",")[0]?.trim();
+    if (firstIp && isIP(firstIp)) {
+      return firstIp;
+    }
+  }
+
+  if (request.ip && isIP(request.ip)) {
+    return request.ip;
+  }
+
+  return "unknown";
+}
 
 const app = express();
 const publicDirectory = path.resolve(process.cwd(), "public");
@@ -21,6 +46,10 @@ app.use(
     limit: 60,
     standardHeaders: "draft-8",
     legacyHeaders: false,
+    keyGenerator: (request) => {
+      const clientIp = getClientIp(request);
+      return clientIp === "unknown" ? "unknown" : ipKeyGenerator(clientIp);
+    },
   }),
 );
 app.use("/api", apiRouter);
