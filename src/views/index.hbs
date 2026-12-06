@@ -1,13 +1,13 @@
-<html lang="en">
+<html lang="mr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#7962a0" />
-    <title>{{title}}</title>
+    <title>जयश्री (वैष्णवी) आणि निखिल — शुभमंगल आमंत्रण</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -18,8 +18,8 @@
         --lav: #eee8f3;
         --paper: #fffefa;
         --gold: #b69a68;
-        --serif: "Cormorant Garamond", Georgia, serif;
-        --sans: "DM Sans", sans-serif;
+        --serif: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+        --sans: "DM Sans", "Noto Sans Devanagari", sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -872,11 +872,14 @@
         padding: 0;
       }
       .guestbook #entries:empty::after {
-        content: "Be the first to leave a note";
+        content: "पहिल्या शुभेच्छा नोंदवणारे व्हा";
         display: block;
         margin: 24px 0;
         color: #9a8e9e;
         font: italic 19px var(--serif);
+      }
+      html[lang="en"] .guestbook #entries:empty::after {
+        content: "Be the first to leave a note";
       }
       .cover.open .seal {
         transform: translate(-50%, -50%) scale(1.35) rotate(-12deg);
@@ -911,6 +914,9 @@
         pointer-events: none;
       }
       .opening-screen.cover {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
         min-height: 100svh;
         height: 100svh;
         padding: 24px;
@@ -919,6 +925,14 @@
         place-items: center;
         background:
           radial-gradient(ellipse at 50% 47%, #9380ad 0%, #87739e 46%, #79668f 100%);
+        transition: opacity .45s ease .45s;
+      }
+      .opening-screen.open {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #invitation[hidden] {
+        display: none;
       }
       .opening-screen.cover:before,
       .opening-screen.cover:after {
@@ -1631,9 +1645,8 @@
         }
       }
       .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-      .venue-section .venue-map { position: relative; display: block; padding: 0; background: #e3ecd9; }
-      .venue-map-art { display: block; width: 100%; height: 100%; }
-      .map-open-overlay { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+      .venue-section .venue-map { position: relative; display: block; padding: 0; background: #eee9ef; }
+      .venue-map-embed { display: block; width: 100%; height: 100%; border: 0; }
       .album:after { background-image: url("/art/flowerbottom-decoration.webp"); opacity: .14; }
       .guestbook:after { content: none; }
       .reception-flower { top: 145px; left: calc(50% - 450px); width: 245px; height: 520px; object-fit: contain; -webkit-mask-image: linear-gradient(90deg, #000 0 72%, transparent 100%); mask-image: linear-gradient(90deg, #000 0 72%, transparent 100%); }
@@ -1683,9 +1696,67 @@
         .open-button:after { animation: none; }
         .ambient-blossoms .falling-petal { display: none; }
       }
+      .lang-switch {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border: 1px solid #d5c7e2;
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.92);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 16px #3a274d26;
+      }
+      .lang-option {
+        border: 0;
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: transparent;
+        color: #5f4b78;
+        font: 500 12px/1.2 var(--sans);
+        cursor: pointer;
+        transition: background .2s ease, color .2s ease;
+      }
+      .lang-option.is-active {
+        background: #6c568e;
+        color: #fff;
+      }
+      .lang-option:focus-visible {
+        outline: 2px solid #7962a0;
+        outline-offset: 2px;
+      }
+      html[lang="mr"] .opening-name {
+        line-height: 1.2;
+      }
+      html[lang="mr"] .hero-couple {
+        line-height: 1.15;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      html[lang="mr"] .save-label,
+      html[lang="mr"] .hero-date,
+      html[lang="mr"] .ceremony-time,
+      html[lang="mr"] .reception-date-row,
+      html[lang="mr"] .purple-panel h2,
+      html[lang="mr"] .venue-section h2,
+      html[lang="mr"] .photo-section h2,
+      html[lang="mr"] .guestbook-section h2,
+      html[lang="mr"] .confirm-button,
+      html[lang="mr"] .btn {
+        letter-spacing: 0.02em;
+        text-transform: none;
+      }
     </style>
   </head>
   <body>
+    <div class="lang-switch" role="group" aria-label="भाषा निवडा" data-i18n-aria="langSwitchAria">
+      <button type="button" class="lang-option is-active" data-lang-choice="mr" aria-pressed="true">मराठी</button>
+      <button type="button" class="lang-option" data-lang-choice="en" aria-pressed="false">English</button>
+    </div>
     <header class="cover opening-screen" id="top">
       <div class="ambient-blossoms" aria-hidden="true">
         <span>✿</span><span>✼</span><span>✿</span><span>✧</span>
@@ -1699,26 +1770,263 @@
         <span class="falling-petal" style="--petal-left: 78%; --petal-size: 15px; --petal-duration: 15s; --petal-delay: -13s">✿</span>
         <span class="falling-petal" style="--petal-left: 91%; --petal-size: 10px; --petal-duration: 13s; --petal-delay: -6s">✼</span>
       </div>
-      <section class="opening-card" aria-label="Wedding invitation cover">
+      <section class="opening-card" aria-label="लग्न आमंत्रण मुखपृष्ठ" data-i18n-aria="openingCardAria">
         <img class="card-flower card-flower-left" src="/art/flower-decoration.webp" alt="" />
         <img class="card-flower card-flower-right" src="/art/flower-decoration.webp" alt="" />
-        <button class="seal" aria-label="Heart seal">♥</button>
-        <div class="opening-name">{{partnerOne}}</div>
-        <div class="opening-ampersand">&amp;</div>
-        <div class="opening-name">{{partnerTwo}}</div>
+        <button class="seal" aria-label="आमंत्रण उघडा" data-i18n-aria="sealAria">♥</button>
+        <div class="opening-name" data-i18n="partnerOneShort">जयश्री (वैष्णवी)</div>
+        <div class="opening-ampersand" data-i18n="ampersand">आणि</div>
+        <div class="opening-name" data-i18n="partnerTwoShort">निखिल</div>
         <div class="opening-ornament" aria-hidden="true"><span></span><b>❧</b><span></span></div>
-        <p class="opening-date">{{weddingDate}}</p>
-        <p class="opening-invite">Cordially Invites</p>
-        <button class="open-button" type="button">Open</button>
+        <p class="opening-date" data-i18n="openingDate">२८ डिसेंबर २०२६</p>
+        <p class="opening-invite" data-i18n="openingInvite">स्नेहपूर्ण आमंत्रण</p>
+        <button class="open-button" type="button" data-i18n="openBtn">उघडा</button>
       </section>
     </header>
-    <main class="page" id="invitation">
+    <main class="page" id="invitation" hidden>
   {{> invitation-content}}
 </main>
     <audio id="invitationSong" src="/audio/kudmayi.mp3" preload="auto" loop></audio>
-    <button class="music" id="music" aria-label="Toggle music" aria-pressed="false">♫</button>
+    <button class="music" id="music" aria-label="संगीत चालू/बंद करा" data-i18n-aria="musicAria" aria-pressed="false">♫</button>
     <div class="toast" id="toast"></div>
     <script>
+      const TRANSLATIONS = {
+        mr: {
+          pageTitle: "जयश्री (वैष्णवी) आणि निखिल — शुभमंगल आमंत्रण",
+          langSwitchAria: "भाषा निवडा",
+          openingCardAria: "लग्न आमंत्रण मुखपृष्ठ",
+          sealAria: "आमंत्रण उघडा",
+          musicAria: "संगीत चालू किंवा बंद करा",
+          partnerOneShort: "जयश्री (वैष्णवी)",
+          partnerTwoShort: "निखिल",
+          ampersand: "आणि",
+          openingDate: "२८ डिसेंबर २०२६",
+          openingInvite: "स्नेहपूर्ण आमंत्रण",
+          openBtn: "उघडा",
+          saveLabel: "शुभमंगल तारीख",
+          heroCouple: "जयश्री (वैष्णवी) <span>आणि</span> निखिल",
+          heroDate: "२८ डिसेंबर २०२६",
+          pageHeading: "जयश्री (वैष्णवी) आणि निखिल — शुभमंगल तारीख",
+          ceremonyTitle: "समारंभ माहिती",
+          ceremonyInvite:
+            "आपल्या स्नेहीजनांच्या साक्षीने हा आनंदाचा क्षण<br />साजरा करण्यासाठी आपणास स्नेहपूर्ण आमंत्रण",
+          fullNames: "जयश्री (वैष्णवी) सैंदाणे <span>आणि</span> निखिल पाटील",
+          haldiTitle: "हळदी समारंभ",
+          haldiTime: "संध्या. ४:०० वाजता",
+          haldiDay: "रविवार",
+          haldiDateNum: "२७",
+          haldiMonthYear: "डिसेंबर<br />२०२६",
+          weddingTitle: "शुभमंगल (लग्न समारंभ)",
+          venueShort: "व्यापारी भवन",
+          weddingTime: "दुपारी १२:२० वाजता",
+          weddingDay: "सोमवार",
+          weddingDateNum: "२८",
+          weddingMonthYear: "डिसेंबर<br />२०२६",
+          receptionTitle: "स्वागत समारंभ (रिसेप्शन)",
+          receptionTime: "दुपारी २:०० वाजता",
+          receptionDay: "सोमवार",
+          venueAddress: "स्टेशन रोड, दोंडाईचा, शिंदखेडा, धुळे",
+          galleryTitle: "छायाचित्र दालन",
+          galleryAria: "लग्न छायाचित्र दालन",
+          receptionInfoTitle: "स्वागत समारंभ माहिती",
+          receptionSubtitle: "स्वागत समारंभाचे ठिकाण व वेळ:",
+          receptionRowTime: "दुपारी २:०० वाजता",
+          countdownTitle: "मंगल क्षणाची उलटगणती",
+          countDays: "दिवस",
+          countHours: "तास",
+          countMin: "मिनिटे",
+          countSec: "सेकंद",
+          welcomeLabel: "स्वागत समारंभ",
+          calTitle: "डिसेंबर २०२६",
+          dayMo: "सोम",
+          dayTu: "मंगळ",
+          dayWe: "बुध",
+          dayTh: "गुरू",
+          dayFr: "शुक्र",
+          daySa: "शनि",
+          daySu: "रवि",
+          addCalendar: "कॅलेंडरमध्ये जतन करा",
+          confirmRsvp: "उपस्थिती निश्चित करा (RSVP)",
+          rsvpTitle: "उपस्थिती नोंदवा (RSVP)",
+          rsvpCloseAria: "बंद करा",
+          rsvpPrompt: "कृपया आपली उपस्थिती लवकरात लवकर कळवावी.",
+          rsvpNamePlaceholder: "आपले पूर्ण नाव",
+          rsvpAccept: "आनंदाने उपस्थित राहणार",
+          rsvpDecline: "दिलगिरीपूर्वक अनुपस्थित",
+          guest1: "१ पाहुणा",
+          guest2: "२ पाहुणे",
+          guest3: "३ पाहुणे",
+          guest4: "४ पाहुणे",
+          rsvpDietaryPlaceholder: "जेवणासंबंधी विशेष सूचना (ऐच्छिक)",
+          rsvpSubmit: "माहिती पाठवा",
+          venueTitle: "विवाह व स्वागत समारंभ स्थळ",
+          venueFull: "व्यापारी भवन<br />स्टेशन रोड, दोंडाईचा, शिंदखेडा, धुळे",
+          venueMapAria: "व्यापारी भवन, दोंडाईचा नकाशा",
+          directionsLink: "➤ &nbsp; मार्ग पहा (Google Maps)",
+          guestbookTitle: "शुभेच्छा नोंदवही",
+          guestNamePlaceholder: "आपले नाव*",
+          guestMsgPlaceholder: "आपल्या शुभेच्छा लिहा*",
+          sparkleAria: "शुभेच्छा संदेश जोडा",
+          guestSubmit: "शुभेच्छा पाठवा",
+          sparkleWish:
+            "तुम्हा दोघांना आयुष्यभराच्या प्रेमाच्या व आनंदाच्या मनःपूर्वक शुभेच्छा! ✨",
+          guestAddedToast: "आपल्या शुभेच्छा नोंदवल्या गेल्या आहेत. धन्यवाद!",
+          rsvpSuccessToast: "धन्यवाद! आपली उपस्थिती नोंदवली गेली आहे.",
+          musicOnToast: "संगीत सुरू झाले आहे",
+          musicOffToast: "संगीत बंद केले आहे",
+          musicErrorToast: "या ब्राउझरमध्ये संगीत सुरू करता आले नाही.",
+          apiErrorFallback: "कृपया पुन्हा प्रयत्न करा.",
+        },
+        en: {
+          pageTitle: "{{title}}",
+          langSwitchAria: "Select language",
+          openingCardAria: "Wedding invitation cover",
+          sealAria: "Heart seal",
+          musicAria: "Toggle music",
+          partnerOneShort: "{{partnerOne}}",
+          partnerTwoShort: "{{partnerTwo}}",
+          ampersand: "&",
+          openingDate: "{{weddingDate}}",
+          openingInvite: "Cordially Invites",
+          openBtn: "Open",
+          saveLabel: "Save the date",
+          heroCouple: "{{partnerOne}} <span>&amp;</span> {{partnerTwo}}",
+          heroDate: "{{weddingDate}}",
+          pageHeading: "{{partnerOne}} and {{partnerTwo}} — Save the date",
+          ceremonyTitle: "CEREMONY INFO",
+          ceremonyInvite:
+            "With great joy we invite you<br />to share this special day with us",
+          fullNames:
+            "Jayshree (Vaishnavi) Saindane <span>&amp;</span> Nikhil Patil",
+          haldiTitle: "HALDI CEREMONY",
+          haldiTime: "AT 4:00 PM",
+          haldiDay: "SUNDAY",
+          haldiDateNum: "27",
+          haldiMonthYear: "DECEMBER<br />2026",
+          weddingTitle: "WEDDING CEREMONY",
+          venueShort: "Vyapari Bhavan",
+          weddingTime: "AT 12:20 PM",
+          weddingDay: "MONDAY",
+          weddingDateNum: "28",
+          weddingMonthYear: "DECEMBER<br />2026",
+          receptionTitle: "RECEPTION",
+          receptionTime: "AT 2:00 PM",
+          receptionDay: "MONDAY",
+          venueAddress: "Station Road, Dondaicha, Shindkheda, Dhule",
+          galleryTitle: "PHOTO GALLERY",
+          galleryAria: "Wedding photo gallery",
+          receptionInfoTitle: "RECEPTION INFO",
+          receptionSubtitle: "THE RECEPTION WILL TAKE PLACE AT:",
+          receptionRowTime: "2:00 PM",
+          countdownTitle: "COUNTDOWN",
+          countDays: "days",
+          countHours: "hours",
+          countMin: "min",
+          countSec: "sec",
+          welcomeLabel: "RECEPTION",
+          calTitle: "December 2026",
+          dayMo: "Mo",
+          dayTu: "Tu",
+          dayWe: "We",
+          dayTh: "Th",
+          dayFr: "Fr",
+          daySa: "Sa",
+          daySu: "Su",
+          addCalendar: "Add to Calendar",
+          confirmRsvp: "CONFIRM ATTENDANCE",
+          rsvpTitle: "RSVP",
+          rsvpCloseAria: "Close RSVP",
+          rsvpPrompt: "Please reply as soon as possible.",
+          rsvpNamePlaceholder: "Your full name",
+          rsvpAccept: "Joyfully accepts",
+          rsvpDecline: "Regretfully declines",
+          guest1: "1 guest",
+          guest2: "2 guests",
+          guest3: "3 guests",
+          guest4: "4 guests",
+          rsvpDietaryPlaceholder: "Dietary notes (optional)",
+          rsvpSubmit: "Send RSVP",
+          venueTitle: "WEDDING RECEPTION VENUE",
+          venueFull:
+            "Vyapari Bhavan<br />Station Road, Dondaicha, Shindkheda, Dhule",
+          venueMapAria:
+            "Google Map for Vyapari Bhavan in Dondaicha",
+          directionsLink: "➤ &nbsp; Get directions",
+          guestbookTitle: "GUESTBOOK",
+          guestNamePlaceholder: "Enter your name*",
+          guestMsgPlaceholder: "Enter your wishes*",
+          sparkleAria: "Add a sparkle",
+          guestSubmit: "SEND WISHES",
+          sparkleWish: "Wishing you a lifetime of love and happiness! ✨",
+          guestAddedToast: "Your note has been added. Thank you!",
+          rsvpSuccessToast: "Thank you. Your RSVP has been received.",
+          musicOnToast: "Music is on",
+          musicOffToast: "Music is off",
+          musicErrorToast: "Could not start music in this browser.",
+          apiErrorFallback: "Please try again.",
+        },
+      };
+      let currentLang = "mr";
+      let activeTypeTimer = null;
+      let activeNextNameTimer = null;
+      function applyLanguage(lang) {
+        if (!TRANSLATIONS[lang]) return;
+        currentLang = lang;
+        const copy = TRANSLATIONS[lang];
+        document.documentElement.lang = lang;
+        document.title = copy.pageTitle;
+        if (activeTypeTimer !== null) {
+          window.clearInterval(activeTypeTimer);
+          activeTypeTimer = null;
+        }
+        if (activeNextNameTimer !== null) {
+          window.clearTimeout(activeNextNameTimer);
+          activeNextNameTimer = null;
+        }
+        document.querySelectorAll(".opening-name").forEach((element) => {
+          element.classList.remove("typewriter");
+        });
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (key && key in copy) element.textContent = copy[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+          const key = element.dataset.i18nHtml;
+          if (key && key in copy) element.innerHTML = copy[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+          const key = element.dataset.i18nPlaceholder;
+          if (key && key in copy) element.setAttribute("placeholder", copy[key]);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+          const key = element.dataset.i18nAria;
+          if (key && key in copy) element.setAttribute("aria-label", copy[key]);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+          const key = element.dataset.i18nTitle;
+          if (key && key in copy) element.setAttribute("title", copy[key]);
+        });
+        const mapEmbed = document.querySelector("#venueMapEmbed");
+        if (mapEmbed) {
+          const mapSrc = `https://maps.google.com/maps?q=Vyapari%20Bhavan%2C%20Station%20Road%2C%20Dondaicha%2C%20Maharashtra&hl=${lang}&z=16&output=embed`;
+          if (mapEmbed.getAttribute("src") !== mapSrc) {
+            mapEmbed.setAttribute("src", mapSrc);
+          }
+        }
+        document.querySelectorAll("[data-lang-choice]").forEach((button) => {
+          const isSelected = button.dataset.langChoice === lang;
+          button.classList.toggle("is-active", isSelected);
+          button.setAttribute("aria-pressed", String(isSelected));
+        });
+        if (typeof loadGuests === "function") {
+          void loadGuests(lang);
+        }
+      }
+      document.querySelectorAll("[data-lang-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+          applyLanguage(button.dataset.langChoice);
+        });
+      });
       const target = new Date("2026-12-28T12:20:00");
       function tick() {
         let s = Math.max(0, Math.floor((target - Date.now()) / 1000)),
@@ -1746,10 +2054,13 @@
           ...options,
         });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || "Please try again.");
+        if (!response.ok) {
+          throw new Error(data.error || TRANSLATIONS[currentLang].apiErrorFallback);
+        }
         return data;
       }
-      function addGuest(entry) {
+      const guestEntriesCache = { mr: null, en: null };
+      function addGuest(entry, lang = currentLang) {
         const card = document.createElement("article");
         card.className = "guest";
         const name = document.createElement("strong"),
@@ -1757,21 +2068,34 @@
           time = document.createElement("small");
         name.textContent = entry.name;
         msg.textContent = entry.message;
-        time.textContent = new Date(entry.createdAt).toLocaleDateString();
+        time.textContent = new Date(entry.createdAt).toLocaleDateString(
+          lang === "mr" ? "mr-IN" : "en-US",
+        );
         card.append(name, time, msg);
         document.querySelector("#entries").prepend(card);
       }
-      async function loadGuests() {
+      function renderGuests(entries, lang) {
+        const root = document.querySelector("#entries");
+        root.replaceChildren();
+        [...entries].reverse().forEach((entry) => addGuest(entry, lang));
+      }
+      async function loadGuests(lang = currentLang, forceRefresh = false) {
         try {
-          const entries = await api("/api/guestbook");
-          const root = document.querySelector("#entries");
-          root.replaceChildren();
-          entries.reverse().forEach(addGuest);
+          if (!forceRefresh && guestEntriesCache[lang]) {
+            if (lang === currentLang) renderGuests(guestEntriesCache[lang], lang);
+            return;
+          }
+          const entries = await api(
+            `/api/guestbook?lang=${encodeURIComponent(lang)}`,
+          );
+          guestEntriesCache[lang] = entries;
+          if (lang !== currentLang) return;
+          renderGuests(entries, lang);
         } catch (error) {
           toast(error.message);
         }
       }
-      loadGuests();
+      loadGuests(currentLang);
       document
         .querySelector("#guestForm")
         .addEventListener("submit", async (e) => {
@@ -1783,9 +2107,11 @@
               method: "POST",
               body: JSON.stringify(fields),
             });
-            await loadGuests();
+            guestEntriesCache.mr = null;
+            guestEntriesCache.en = null;
+            await loadGuests(currentLang, true);
             form.reset();
-            toast("Your note has been added. Thank you!");
+            toast(TRANSLATIONS[currentLang].guestAddedToast);
           } catch (error) {
             toast(error.message);
           }
@@ -1801,7 +2127,11 @@
               method: "POST",
               body: JSON.stringify(fields),
             });
-            toast(result.message);
+            toast(
+              currentLang === "mr"
+                ? TRANSLATIONS.mr.rsvpSuccessToast
+                : result.message,
+            );
             form.reset();
             rsvpDialog.close();
           } catch (error) {
@@ -1942,15 +2272,17 @@
       }
       function openInvitation() {
         if (openingScreen.classList.contains("open")) return;
+        const invitation = document.querySelector("#invitation");
+        invitation.hidden = false;
         openingScreen.classList.add("open");
         document.querySelector("#music").classList.add("visible");
         createOpeningBurst();
-        revealSaveHeroIfVisible();
+        window.requestAnimationFrame(revealSaveHeroIfVisible);
         void setMusicEnabled(true);
-        const invitation = document.querySelector("#invitation");
         window.setTimeout(() => {
           openingScreen.remove();
           invitation.scrollIntoView({ behavior: "instant", block: "start" });
+          revealSaveHeroIfVisible();
           invitationOpened = true;
           startAutoScroll();
         }, reducedMotion ? 0 : 900);
@@ -1961,7 +2293,9 @@
         if (
           !invitationOpened ||
           (event.target instanceof Element &&
-            event.target.closest(".open-button, .seal"))
+            event.target.closest(
+              ".open-button, .seal, .lang-switch, #music, button, a, dialog, input, textarea, select",
+            ))
         ) {
           return;
         }
@@ -1982,18 +2316,19 @@
           const text = nameTexts[nameIndex];
           let characterIndex = 0;
           name.classList.add("typewriter");
-          const typeTimer = window.setInterval(() => {
+          activeTypeTimer = window.setInterval(() => {
             name.textContent += text.charAt(characterIndex);
             characterIndex += 1;
             if (characterIndex === text.length) {
-              window.clearInterval(typeTimer);
+              window.clearInterval(activeTypeTimer);
+              activeTypeTimer = null;
               name.classList.remove("typewriter");
               nameIndex += 1;
-              window.setTimeout(typeNextName, 420);
+              activeNextNameTimer = window.setTimeout(typeNextName, 420);
             }
           }, 105);
         }
-        window.setTimeout(typeNextName, 650);
+        activeNextNameTimer = window.setTimeout(typeNextName, 650);
       }
       async function setMusicEnabled(shouldPlay) {
         const button = document.querySelector("#music");
@@ -2003,18 +2338,18 @@
           try {
             await song.play();
           } catch {
-            toast("Could not start music in this browser.");
+            toast(TRANSLATIONS[currentLang].musicErrorToast);
             return;
           }
           button.classList.add("on");
           button.setAttribute("aria-pressed", "true");
-          toast("Music is on");
+          toast(TRANSLATIONS[currentLang].musicOnToast);
           return;
         }
         button.classList.remove("on");
         button.setAttribute("aria-pressed", "false");
         song.pause();
-        toast("Music is off");
+        toast(TRANSLATIONS[currentLang].musicOffToast);
       }
       const musicButton = document.querySelector("#music");
       musicButton.addEventListener("click", () => {
@@ -2123,7 +2458,9 @@
       }
       document.querySelector(".wish-sparkle").addEventListener("click", () => {
         const field = document.querySelector('#guestForm textarea[name="message"]');
-        field.value = field.value ? `${field.value} ✨` : "Wishing you a lifetime of love and happiness! ✨";
+        field.value = field.value
+          ? `${field.value} ✨`
+          : TRANSLATIONS[currentLang].sparkleWish;
         field.focus();
       });
       const revealItems = document.querySelectorAll(

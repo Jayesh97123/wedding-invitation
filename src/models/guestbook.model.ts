@@ -12,6 +12,12 @@ export class GuestbookEntry {
   @Column("string")
   message!: string;
 
+  @Column("string", { nullable: true })
+  messageMr?: string;
+
+  @Column("string", { nullable: true })
+  messageEn?: string;
+
   @Column("date")
   createdAt!: Date;
 }

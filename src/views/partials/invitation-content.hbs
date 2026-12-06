@@ -5,7 +5,7 @@
   <div class="paper-sprig paper-sprig-left" aria-hidden="true">
     <img src="/art/flower1-decoration.webp" alt="" />
   </div>
-  <p class="save-label">Save the date</p>
+  <p class="save-label" data-i18n="saveLabel">शुभमंगल तारीख</p>
   <div class="hero-envelope">
     <img class="hero-envelope-background" src="/art/envelope-background.webp" alt="" />
     <img
@@ -21,51 +21,55 @@
   </div>
   <div class="hero-house">
     <img class="hero-house-art" src="/art/house-background.webp" alt="" />
-    <h2 class="hero-couple">{{partnerOne}} <span>&amp;</span> {{partnerTwo}}</h2>
-    <p class="hero-date">{{weddingDate}}</p>
+    <h2 class="hero-couple" data-i18n-html="heroCouple">जयश्री (वैष्णवी) <span>आणि</span> निखिल</h2>
+    <p class="hero-date" data-i18n="heroDate">२८ डिसेंबर २०२६</p>
   </div>
-  <h1 class="visually-hidden">{{partnerOne}}
-    and
-    {{partnerTwo}}
-    — Save the date</h1>
+  <h1 class="visually-hidden" data-i18n="pageHeading">जयश्री (वैष्णवी) आणि निखिल — शुभमंगल तारीख</h1>
 </section>
 
 <section class="ceremony-wrap">
   <article class="purple-panel ceremony-card">
-    <h2>CEREMONY INFO</h2>
-    <p class="ceremony-invite">
-      With great joy we invite you<br />to share this special day with us
+    <h2 data-i18n="ceremonyTitle">समारंभ माहिती</h2>
+    <p class="ceremony-invite" data-i18n-html="ceremonyInvite">
+      आपल्या स्नेहीजनांच्या साक्षीने हा आनंदाचा क्षण<br />साजरा करण्यासाठी आपणास स्नेहपूर्ण आमंत्रण
     </p>
-    <div class="full-names">
-      Jayshree (Vaishnavi) Saindane
-      <span>&amp;</span>
-      Nikhil Patil
+    <div class="full-names" data-i18n-html="fullNames">
+      जयश्री (वैष्णवी) सैंदाणे
+      <span>आणि</span>
+      निखिल पाटील
     </div>
-    <h3>HALDI CEREMONY</h3>
-    <div class="ceremony-time"><span>AT 4:00 PM</span><span>SUNDAY</span></div>
+    <h3 data-i18n="haldiTitle">हळदी समारंभ</h3>
+    <div class="ceremony-time">
+      <span data-i18n="haldiTime">संध्या. ४:०० वाजता</span><span data-i18n="haldiDay">रविवार</span>
+    </div>
     <div class="ceremony-date">
-      <strong>27</strong><span>DECEMBER<br />2026</span>
+      <strong data-i18n="haldiDateNum">२७</strong><span data-i18n-html="haldiMonthYear">डिसेंबर<br />२०२६</span>
     </div>
-    <h3>WEDDING CEREMONY</h3>
-    <p class="venue-name">Vyapari Bhavan</p>
-    <div class="ceremony-time"><span>AT 12:20 PM</span><span>MONDAY</span></div>
+    <h3 data-i18n="weddingTitle">शुभमंगल (लग्न समारंभ)</h3>
+    <p class="venue-name" data-i18n="venueShort">व्यापारी भवन</p>
+    <div class="ceremony-time">
+      <span data-i18n="weddingTime">दुपारी १२:२० वाजता</span><span data-i18n="weddingDay">सोमवार</span>
+    </div>
     <div class="ceremony-date">
-      <strong>28</strong><span>DECEMBER<br />2026</span>
+      <strong data-i18n="weddingDateNum">२८</strong><span data-i18n-html="weddingMonthYear">डिसेंबर<br />२०२६</span>
     </div>
-    <h3 class="reception-heading">RECEPTION</h3>
-    <p class="venue-name">Vyapari Bhavan</p>
-    <div class="ceremony-time"><span>AT 2:00 PM</span><span>MONDAY</span></div>
-    <p class="venue-address">Station Road, Dondaicha, Shindkheda, Dhule</p>
+    <h3 class="reception-heading" data-i18n="receptionTitle">स्वागत समारंभ (रिसेप्शन)</h3>
+    <p class="venue-name" data-i18n="venueShort">व्यापारी भवन</p>
+    <div class="ceremony-time">
+      <span data-i18n="receptionTime">दुपारी २:०० वाजता</span><span data-i18n="receptionDay">सोमवार</span>
+    </div>
+    <p class="venue-address" data-i18n="venueAddress">स्टेशन रोड, दोंडाईचा, शिंदखेडा, धुळे</p>
   </article>
 </section>
 
 <section class="section album photo-section">
-  <h2>PHOTO GALLERY</h2>
+  <h2 data-i18n="galleryTitle">छायाचित्र दालन</h2>
   <div
     class="photo-carousel"
     id="photoCarousel"
     role="group"
-    aria-label="Wedding photo gallery"
+    aria-label="लग्न छायाचित्र दालन"
+    data-i18n-aria="galleryAria"
   >
     <div class="photo-slide active">
       <img
@@ -110,32 +114,34 @@
 <section class="reception-wrap">
   <img class="reception-flower" src="/art/flower-decoration.webp" alt="" />
   <article class="purple-panel reception-card">
-    <h2>RECEPTION INFO</h2>
-    <h3>THE RECEPTION WILL TAKE PLACE AT:</h3>
+    <h2 data-i18n="receptionInfoTitle">स्वागत समारंभ माहिती</h2>
+    <h3 data-i18n="receptionSubtitle">स्वागत समारंभाचे ठिकाण व वेळ:</h3>
     <div class="reception-date-row">
-      <span>2:00 PM</span><b>│</b><span>MONDAY</span>
+      <span data-i18n="receptionRowTime">दुपारी २:०० वाजता</span><b>│</b><span data-i18n="receptionDay">सोमवार</span>
     </div>
     <div class="reception-date">
-      <strong>28</strong><span>DECEMBER<br />2026</span>
+      <strong data-i18n="weddingDateNum">२८</strong><span data-i18n-html="weddingMonthYear">डिसेंबर<br />२०२६</span>
     </div>
-    <p class="countdown-title">COUNTDOWN</p>
+    <p class="countdown-title" data-i18n="countdownTitle">मंगल क्षणाची उलटगणती</p>
     <div class="countdown" id="countdown">
-      <div><strong>—</strong><span>days</span></div>
-      <div><strong>—</strong><span>hours</span></div>
-      <div><strong>—</strong><span>min</span></div>
-      <div><strong>—</strong><span>sec</span></div>
+      <div><strong>—</strong><span data-i18n="countDays">दिवस</span></div>
+      <div><strong>—</strong><span data-i18n="countHours">तास</span></div>
+      <div><strong>—</strong><span data-i18n="countMin">मिनिटे</span></div>
+      <div><strong>—</strong><span data-i18n="countSec">सेकंद</span></div>
     </div>
     <div class="welcome-times">
-      <div><small>RECEPTION</small><strong>2:00 PM</strong></div>
+      <div><small data-i18n="welcomeLabel">स्वागत समारंभ</small><strong data-i18n="receptionRowTime">दुपारी २:०० वाजता</strong></div>
     </div>
     <div class="calendar calendar-mini">
-      <div class="cal-title">December 2026</div>
+      <div class="cal-title" data-i18n="calTitle">डिसेंबर २०२६</div>
       <div class="cal-grid">
-        <span class="weekday">Mo</span><span class="weekday">Tu</span><span
+        <span class="weekday" data-i18n="dayMo">सोम</span><span class="weekday" data-i18n="dayTu">मंगळ</span><span
           class="weekday"
-        >We</span><span class="weekday">Th</span><span
+          data-i18n="dayWe"
+        >बुध</span><span class="weekday" data-i18n="dayTh">गुरू</span><span
           class="weekday"
-        >Fr</span><span class="weekday">Sa</span><span class="weekday">Su</span>
+          data-i18n="dayFr"
+        >शुक्र</span><span class="weekday" data-i18n="daySa">शनि</span><span class="weekday" data-i18n="daySu">रवि</span>
         <span></span><span>1</span><span>2</span><span>3</span><span>4</span
         ><span>5</span><span>6</span>
         <span>7</span><span>8</span><span>9</span><span>10</span><span
@@ -150,81 +156,81 @@
     </div>
     <a
       class="calendar-link"
+      data-i18n="addCalendar"
       href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jayshree (Vaishnavi)%20%26%20Nikhil%20Wedding&amp;dates=20261228T122000/20261229T020000&amp;details=Wedding%20celebration&amp;location=Vyapari%20Bhavan%2C%20Station%20Road%2C%20Dondaicha%2C%20Shindkheda%2C%20Dhule"
       target="_blank"
       rel="noreferrer"
-    >Add to Calendar</a>
+    >कॅलेंडरमध्ये जतन करा</a>
   </article>
-  <button class="confirm-button" id="openRsvp" type="button">CONFIRM ATTENDANCE</button>
+  <button class="confirm-button" id="openRsvp" type="button" data-i18n="confirmRsvp">उपस्थिती निश्चित करा (RSVP)</button>
 </section>
 
 <dialog class="rsvp-dialog" id="rsvpDialog" aria-labelledby="rsvpTitle">
   <div class="rsvp-heading">
-    <h2 id="rsvpTitle">RSVP</h2>
+    <h2 id="rsvpTitle" data-i18n="rsvpTitle">उपस्थिती नोंदवा (RSVP)</h2>
     <button
       class="rsvp-close"
       type="button"
-      aria-label="Close RSVP"
+      aria-label="बंद करा"
+      data-i18n-aria="rsvpCloseAria"
     >&times;</button>
   </div>
-  <p>Please reply as soon as possible.</p>
+  <p data-i18n="rsvpPrompt">कृपया आपली उपस्थिती लवकरात लवकर कळवावी.</p>
   <form class="form" id="rsvpForm">
-    <input required name="name" placeholder="Your full name" />
+    <input required name="name" placeholder="आपले पूर्ण नाव" data-i18n-placeholder="rsvpNamePlaceholder" />
     <select name="attendance">
-      <option value="joyfully accepts">Joyfully accepts</option>
-      <option value="regretfully declines">Regretfully declines</option>
+      <option value="joyfully accepts" data-i18n="rsvpAccept">आनंदाने उपस्थित राहणार</option>
+      <option value="regretfully declines" data-i18n="rsvpDecline">दिलगिरीपूर्वक अनुपस्थित</option>
     </select>
     <select name="guests">
-      <option>1 guest</option><option>2 guests</option><option>3 guests</option><option
-      >4 guests</option>
+      <option value="1" data-i18n="guest1">१ पाहुणा</option>
+      <option value="2" data-i18n="guest2">२ पाहुणे</option>
+      <option value="3" data-i18n="guest3">३ पाहुणे</option>
+      <option value="4" data-i18n="guest4">४ पाहुणे</option>
     </select>
-    <textarea name="dietary" placeholder="Dietary notes (optional)"></textarea>
-    <button class="btn">Send RSVP</button>
+    <textarea name="dietary" placeholder="जेवणासंबंधी विशेष सूचना (ऐच्छिक)" data-i18n-placeholder="rsvpDietaryPlaceholder"></textarea>
+    <button class="btn" data-i18n="rsvpSubmit">माहिती पाठवा</button>
   </form>
 </dialog>
 
 <section class="section location venue-section">
-  <h2>WEDDING RECEPTION VENUE</h2>
-  <p class="venue-name">Vyapari Bhavan<br />Station Road, Dondaicha, Shindkheda, Dhule</p>
-  <div class="map venue-map" aria-label="Stylized map preview for Vyapari Bhavan in Dondaicha">
-    <svg class="venue-map-art" viewBox="0 0 560 380" aria-hidden="true" focusable="false">
-      <rect width="560" height="380" fill="#e3ecd9" />
-      <path d="M0 242C96 204 148 248 218 219s137-88 208-59 90 14 134-13v233H0z" fill="#c6e0e8" />
-      <path d="M-20 92 156 144l99-40 111 53 239-82M-18 300l151-76 95 36 83-93 158 54 112-66M52-18l70 117-30 98 105 85-12 120M298-22l-40 130 74 78-14 123M464-20l-80 114 28 91-39 99 40 122" fill="none" stroke="#fffdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="17" />
-      <path d="M-20 92 156 144l99-40 111 53 239-82M-18 300l151-76 95 36 83-93 158 54 112-66M52-18l70 117-30 98 105 85-12 120M298-22l-40 130 74 78-14 123M464-20l-80 114 28 91-39 99 40 122" fill="none" stroke="#d8cbb8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-      <path d="M299 189c0-16 13-29 29-29s29 13 29 29c0 23-29 57-29 57s-29-34-29-57" fill="#80689e" />
-      <circle cx="328" cy="189" r="9" fill="#fffdf8" />
-      <text x="365" y="195" fill="#4f3d63" font-family="Georgia,serif" font-size="22" font-weight="600">Dondaicha</text>
-    </svg>
-    <a
-      class="map-open-overlay"
-      href="https://maps.app.goo.gl/z5WgzFmQHmTEgB4Y9"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Open wedding venue in Google Maps"
-    ></a>
+  <h2 data-i18n="venueTitle">विवाह व स्वागत समारंभ स्थळ</h2>
+  <p class="venue-name" data-i18n-html="venueFull">व्यापारी भवन<br />स्टेशन रोड, दोंडाईचा, शिंदखेडा, धुळे</p>
+  <div class="map venue-map">
+    <iframe
+      id="venueMapEmbed"
+      class="venue-map-embed"
+      title="व्यापारी भवन, दोंडाईचा नकाशा"
+      data-i18n-title="venueMapAria"
+      src="https://maps.google.com/maps?q=Vyapari%20Bhavan%2C%20Station%20Road%2C%20Dondaicha%2C%20Maharashtra&amp;hl=mr&amp;z=16&amp;output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
   </div>
   <a
     class="directions"
+    data-i18n-html="directionsLink"
     href="https://maps.app.goo.gl/z5WgzFmQHmTEgB4Y9"
     target="_blank"
     rel="noreferrer"
-  >➤ &nbsp; Get directions</a>
+  >➤ &nbsp; मार्ग पहा (Google Maps)</a>
 </section>
 
 <section class="section guestbook guestbook-section">
-  <h2>GUESTBOOK</h2>
+  <h2 data-i18n="guestbookTitle">शुभेच्छा नोंदवही</h2>
   <form class="form guestbook-form" id="guestForm">
-    <input required name="name" placeholder="Enter your name*" />
+    <input required name="name" placeholder="आपले नाव*" data-i18n-placeholder="guestNamePlaceholder" />
     <textarea
       required
       name="message"
-      placeholder="Enter your wishes*"
+      placeholder="आपल्या शुभेच्छा लिहा*"
+      data-i18n-placeholder="guestMsgPlaceholder"
     ></textarea>
-    <button class="wish-sparkle" type="button" aria-label="Add a sparkle">
+    <button class="wish-sparkle" type="button" aria-label="शुभेच्छा संदेश जोडा" data-i18n-aria="sparkleAria">
       🪄
     </button>
-    <button class="btn">SEND WISHES</button>
+    <button class="btn" data-i18n="guestSubmit">शुभेच्छा पाठवा</button>
   </form>
   <div id="entries">
     <article class="guest">

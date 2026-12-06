@@ -2,23 +2,61 @@ import type { Request, Response } from "express";
 import {
   createGuestbookEntry,
   listGuestbookEntries,
+  saveGuestbookTranslation,
 } from "../services/guestbook.service.js";
+import {
+  parseSupportedLanguage,
+  translateText,
+} from "../services/translation.service.js";
 
 function readText(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-export async function getGuestbook(_request: Request, response: Response) {
+export async function getGuestbook(request: Request, response: Response) {
   const entries = await listGuestbookEntries();
+  const targetLang = parseSupportedLanguage(request.query.lang);
 
-  response.json(
-    entries.map(({ _id, name, message, createdAt }) => ({
-      id: _id.toString(),
-      name,
-      message,
-      createdAt,
-    })),
+  const formattedEntries = await Promise.all(
+    entries.map(async (entry) => {
+      const { _id, name, message, createdAt } = entry;
+      if (!targetLang) {
+        return {
+          id: _id.toString(),
+          name,
+          message,
+          createdAt,
+        };
+      }
+
+      const cachedInDb =
+        targetLang === "mr" ? entry.messageMr : entry.messageEn;
+      if (cachedInDb) {
+        return {
+          id: _id.toString(),
+          name,
+          message: cachedInDb,
+          createdAt,
+        };
+      }
+
+      const translatedMessage = await translateText(message, targetLang);
+      if (translatedMessage !== message) {
+        void saveGuestbookTranslation(_id, targetLang, translatedMessage).catch(
+          () => {},
+        );
+      }
+
+      return {
+        id: _id.toString(),
+        name,
+        message: translatedMessage,
+        createdAt,
+      };
+    }),
   );
+
+  response.json(formattedEntries);
 }
 
 export async function postGuestbook(request: Request, response: Response) {
