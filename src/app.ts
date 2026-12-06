@@ -26,8 +26,8 @@ app.use(
 app.use("/api", apiRouter);
 app.get("/", (_request, response) => {
   response.render("index", {
-    title: "Jayashree (Vaishali) and Nikhil Wedding Invitation",
-    partnerOne: "Jayashree (Vaishali)",
+    title: "Jayshree (Vaishnavi) and Nikhil Wedding Invitation",
+    partnerOne: "Jayshree (Vaishnavi)",
     partnerTwo: "Nikhil",
     weddingDate: "December 28, 2026",
   });

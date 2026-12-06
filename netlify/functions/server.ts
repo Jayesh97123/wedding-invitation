@@ -5,7 +5,7 @@ import { connectDatabase } from "../../src/config/database.js";
 
 const serverlessHandler = serverless(app);
 
-export const handler = async (event: unknown, context: unknown) => {
+export const handler: typeof serverlessHandler = async (event, context) => {
   await connectDatabase();
   return serverlessHandler(event, context);
 };
