@@ -35,7 +35,14 @@ const viewsDirectory = path.resolve(process.cwd(), "src", "views");
 
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
-app.engine("hbs", engine({ extname: ".hbs", defaultLayout: false }));
+app.engine(
+  "hbs",
+  engine({
+    extname: ".hbs",
+    defaultLayout: false,
+    layoutsDir: path.join(viewsDirectory, "layouts"),
+  }),
+);
 app.set("view engine", "hbs");
 app.set("views", viewsDirectory);
 app.use(express.json({ limit: "16kb" }));
@@ -52,14 +59,48 @@ app.use(
     },
   }),
 );
+type CoupleSide = "jayshree" | "nikhil";
+
+function buildInvitationViewModel(side: CoupleSide) {
+  const isNikhilFirst = side === "nikhil";
+  const partnerOne = isNikhilFirst ? "Nikhil" : "Jayshree (Vaishnavi)";
+  const partnerTwo = isNikhilFirst ? "Jayshree (Vaishnavi)" : "Nikhil";
+  const partnerOneMr = isNikhilFirst ? "निखिल" : "जयश्री (वैष्णवी)";
+  const partnerTwoMr = isNikhilFirst ? "जयश्री (वैष्णवी)" : "निखिल";
+  const partnerOneFullMr = isNikhilFirst
+    ? "निखिल पाटील"
+    : "जयश्री (वैष्णवी) सैंदाणे";
+  const partnerTwoFullMr = isNikhilFirst
+    ? "जयश्री (वैष्णवी) सैंदाणे"
+    : "निखिल पाटील";
+
+  const haldiVenueMr = isNikhilFirst
+    ? "राहत्या घरी, २, विद्यानगर,<br />नूतन कॉलेज जवळ, दोंडाईचा"
+    : "घर क्र. २, विद्यानगर,<br />नूतन कॉलेज जवळ, दोंडाईचा";
+
+  return {
+    layout: "main",
+    titleMr: `${partnerOneMr} आणि ${partnerTwoMr} — शुभमंगल आमंत्रण`,
+    partnerOneMr,
+    partnerTwoMr,
+    partnerOneFullMr,
+    partnerTwoFullMr,
+    haldiVenueMr,
+    calendarTitleEncoded: encodeURIComponent(
+      `${partnerOne} & ${partnerTwo} Wedding`,
+    ),
+  };
+}
+
 app.use("/api", apiRouter);
 app.get("/", (_request, response) => {
-  response.render("index", {
-    title: "Jayshree (Vaishnavi) and Nikhil Wedding Invitation",
-    partnerOne: "Jayshree (Vaishnavi)",
-    partnerTwo: "Nikhil",
-    weddingDate: "December 28, 2026",
-  });
+  response.render("index", { layout: false });
+});
+app.get("/jayshree", (_request, response) => {
+  response.render("jayshree", buildInvitationViewModel("jayshree"));
+});
+app.get("/nikhil", (_request, response) => {
+  response.render("nikhil", buildInvitationViewModel("nikhil"));
 });
 app.use(
   express.static(publicDirectory, {

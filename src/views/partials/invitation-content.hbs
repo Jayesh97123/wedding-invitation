@@ -21,10 +21,10 @@
   </div>
   <div class="hero-house">
     <img class="hero-house-art" src="/art/house-background.webp" alt="" />
-    <h2 class="hero-couple" data-i18n-html="heroCouple">जयश्री (वैष्णवी) <span>आणि</span> निखिल</h2>
+    <h2 class="hero-couple" data-i18n-html="heroCouple">{{partnerOneMr}} <span>आणि</span> {{partnerTwoMr}}</h2>
     <p class="hero-date" data-i18n="heroDate">२८ डिसेंबर २०२६</p>
   </div>
-  <h1 class="visually-hidden" data-i18n="pageHeading">जयश्री (वैष्णवी) आणि निखिल — शुभमंगल तारीख</h1>
+  <h1 class="visually-hidden" data-i18n="pageHeading">{{partnerOneMr}} आणि {{partnerTwoMr}} — शुभमंगल तारीख</h1>
 </section>
 
 <section class="ceremony-wrap">
@@ -34,19 +34,34 @@
       आपल्या स्नेहीजनांच्या साक्षीने हा आनंदाचा क्षण<br />साजरा करण्यासाठी आपणास स्नेहपूर्ण आमंत्रण
     </p>
     <div class="full-names" data-i18n-html="fullNames">
-      जयश्री (वैष्णवी) सैंदाणे
+      {{partnerOneFullMr}}
       <span>आणि</span>
-      निखिल पाटील
+      {{partnerTwoFullMr}}
     </div>
     <h3 data-i18n="haldiTitle">हळदी समारंभ</h3>
+    <p class="venue-name" data-i18n-html="haldiVenue">{{{haldiVenueMr}}}</p>
+    <a
+      class="ceremony-map-link"
+      data-i18n-html="directionsLink"
+      href="https://maps.app.goo.gl/R88ND3qbr6e4CEj89"
+      target="_blank"
+      rel="noreferrer"
+    >➤ &nbsp; मार्ग पहा (Google Maps)</a>
     <div class="ceremony-time">
-      <span data-i18n="haldiTime">संध्या. ४:०० वाजता</span><span data-i18n="haldiDay">रविवार</span>
+      <span data-i18n="haldiTime">सायं. ४ वा.</span><span data-i18n="haldiDay">रविवार</span>
     </div>
     <div class="ceremony-date">
       <strong data-i18n="haldiDateNum">२७</strong><span data-i18n-html="haldiMonthYear">डिसेंबर<br />२०२६</span>
     </div>
     <h3 data-i18n="weddingTitle">शुभमंगल (लग्न समारंभ)</h3>
     <p class="venue-name" data-i18n="venueShort">व्यापारी भवन</p>
+    <a
+      class="ceremony-map-link"
+      data-i18n-html="directionsLink"
+      href="https://maps.app.goo.gl/z5WgzFmQHmTEgB4Y9"
+      target="_blank"
+      rel="noreferrer"
+    >➤ &nbsp; मार्ग पहा (Google Maps)</a>
     <div class="ceremony-time">
       <span data-i18n="weddingTime">दुपारी १२:२० वाजता</span><span data-i18n="weddingDay">सोमवार</span>
     </div>
@@ -55,6 +70,13 @@
     </div>
     <h3 class="reception-heading" data-i18n="receptionTitle">स्वागत समारंभ (रिसेप्शन)</h3>
     <p class="venue-name" data-i18n="venueShort">व्यापारी भवन</p>
+    <a
+      class="ceremony-map-link"
+      data-i18n-html="directionsLink"
+      href="https://maps.app.goo.gl/z5WgzFmQHmTEgB4Y9"
+      target="_blank"
+      rel="noreferrer"
+    >➤ &nbsp; मार्ग पहा (Google Maps)</a>
     <div class="ceremony-time">
       <span data-i18n="receptionTime">दुपारी २:०० वाजता</span><span data-i18n="receptionDay">सोमवार</span>
     </div>
@@ -157,7 +179,7 @@
     <a
       class="calendar-link"
       data-i18n="addCalendar"
-      href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jayshree (Vaishnavi)%20%26%20Nikhil%20Wedding&amp;dates=20261228T122000/20261229T020000&amp;details=Wedding%20celebration&amp;location=Vyapari%20Bhavan%2C%20Station%20Road%2C%20Dondaicha%2C%20Shindkheda%2C%20Dhule"
+      href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{calendarTitleEncoded}}&amp;dates=20261228T122000/20261229T020000&amp;details=Wedding%20celebration&amp;location=Vyapari%20Bhavan%2C%20Station%20Road%2C%20Dondaicha%2C%20Shindkheda%2C%20Dhule"
       target="_blank"
       rel="noreferrer"
     >कॅलेंडरमध्ये जतन करा</a>
@@ -194,6 +216,31 @@
 </dialog>
 
 <section class="section location venue-section">
+  <h2 data-i18n="haldiVenueTitle">हळदी समारंभ स्थळ</h2>
+  <p class="venue-name" data-i18n-html="haldiVenue">{{{haldiVenueMr}}}</p>
+  <div class="map venue-map">
+    <iframe
+      id="haldiMapEmbed"
+      class="venue-map-embed"
+      title="हळदी समारंभ स्थळ, विद्यानगर, दोंडाईचा नकाशा"
+      data-i18n-title="haldiMapAria"
+      data-map-query="2, Vidyanagar, Near Nutan College, Dondaicha, Maharashtra"
+      src="https://maps.google.com/maps?q=2%2C%20Vidyanagar%2C%20Near%20Nutan%20College%2C%20Dondaicha%2C%20Maharashtra&amp;hl=mr&amp;z=16&amp;output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <a
+    class="directions"
+    data-i18n-html="directionsLink"
+    href="https://maps.app.goo.gl/R88ND3qbr6e4CEj89"
+    target="_blank"
+    rel="noreferrer"
+  >➤ &nbsp; मार्ग पहा (Google Maps)</a>
+
+  <div class="venue-divider"></div>
+
   <h2 data-i18n="venueTitle">विवाह व स्वागत समारंभ स्थळ</h2>
   <p class="venue-name" data-i18n-html="venueFull">व्यापारी भवन<br />स्टेशन रोड, दोंडाईचा, शिंदखेडा, धुळे</p>
   <div class="map venue-map">
@@ -202,6 +249,7 @@
       class="venue-map-embed"
       title="व्यापारी भवन, दोंडाईचा नकाशा"
       data-i18n-title="venueMapAria"
+      data-map-query="Vyapari Bhavan, Station Road, Dondaicha, Maharashtra"
       src="https://maps.google.com/maps?q=Vyapari%20Bhavan%2C%20Station%20Road%2C%20Dondaicha%2C%20Maharashtra&amp;hl=mr&amp;z=16&amp;output=embed"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
@@ -232,37 +280,5 @@
     </button>
     <button class="btn" data-i18n="guestSubmit">शुभेच्छा पाठवा</button>
   </form>
-  <div id="entries">
-    <article class="guest">
-      <strong>Beatriz Santos</strong><small>5/7/2027, 2:30:00 PM</small>
-      <p>
-        Here is to a lifetime of shared jokes nobody else will ever understand.
-      </p>
-    </article>
-    <article class="guest">
-      <strong>Ibrahim Sesay</strong><small>5/8/2027, 3:30:00 PM</small>
-      <p>Congratulations. We could not be happier to stand with you today.</p>
-    </article>
-    <article class="guest">
-      <strong>Claire Fontaine</strong><small>5/9/2027, 4:30:00 PM</small>
-      <p>
-        May your love be steady, your friends be loud and your table be full.
-      </p>
-    </article>
-    <article class="guest">
-      <strong>Ryan O’Donnell</strong><small>5/10/2027, 5:30:00 PM</small>
-      <p>Wishing you both a marriage that keeps surprising you.</p>
-    </article>
-    <article class="guest">
-      <strong>Daniel Whitfield</strong><small>5/14/2027, 9:30:00 PM</small>
-      <p>Wishing you every good thing, in the order you most need it.</p>
-    </article>
-    <article class="guest">
-      <strong>Priya Raman</strong><small>5/15/2027, 10:30:00 PM</small>
-      <p>
-        To two people who are better together. Congratulations on making it
-        official.
-      </p>
-    </article>
-  </div>
+  <div id="entries"></div>
 </section>
