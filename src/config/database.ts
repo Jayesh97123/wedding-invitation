@@ -10,16 +10,35 @@ export const AppDataSource = new DataSource({
   synchronize: true,
 });
 
+let connectionPromise: Promise<void> | null = null;
+
 export async function connectDatabase(): Promise<void> {
-  if (!process.env.MONGODB_URI) {
+  if (AppDataSource.isInitialized) {
+    return;
+  }
+
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) {
     throw new Error(
-      "Set MONGODB_URI in your .env file before starting the app.",
+      "Set MONGODB_URI in your environment before starting the app.",
     );
   }
 
-  if (!AppDataSource.isInitialized) {
-    await AppDataSource.initialize();
+  if (!connectionPromise) {
+    AppDataSource.setOptions({
+      url: mongoUri,
+      database: process.env.MONGODB_DB || "marriage_invitation",
+    });
+
+    connectionPromise = AppDataSource.initialize()
+      .then(() => undefined)
+      .catch((error: unknown) => {
+        connectionPromise = null;
+        throw error;
+      });
   }
+
+  await connectionPromise;
 }
 
 export async function closeDatabase(): Promise<void> {

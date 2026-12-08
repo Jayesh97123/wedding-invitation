@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { connectDatabase } from "../config/database.js";
 import {
   getGuestbook,
   postGuestbook,
@@ -7,6 +8,19 @@ import { postRsvp } from "../controllers/rsvp.controller.js";
 import { getHealth } from "../controllers/health.controller.js";
 
 const apiRouter = Router();
+
+apiRouter.use(async (request, _response, next) => {
+  try {
+    await connectDatabase();
+    next();
+  } catch (error) {
+    if (request.path === "/health") {
+      next();
+      return;
+    }
+    next(error);
+  }
+});
 
 apiRouter.get("/health", getHealth);
 apiRouter.get("/guestbook", getGuestbook);
