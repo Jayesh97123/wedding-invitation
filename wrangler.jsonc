@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "lavender-wedding-invitation",
+  "name": "wedding-invitation",
   "main": "dist/worker.js",
   "compatibility_date": "2026-12-06",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
   "assets": {
     "directory": "./public"
   },
