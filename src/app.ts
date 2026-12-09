@@ -1,39 +1,15 @@
 import fs from "node:fs";
-import { isIP } from "node:net";
 import path from "node:path";
-import express, { type ErrorRequestHandler, type Request } from "express";
+import express, { type ErrorRequestHandler } from "express";
 import { ipKeyGenerator, rateLimit, type Store } from "express-rate-limit";
 import { renderView } from "./generated/views.js";
 import apiRouter from "./routes/api.routes.js";
-
-function getClientIp(request: Request): string {
-  const cloudflareIp = request.headers["cf-connecting-ip"];
-  if (typeof cloudflareIp === "string" && isIP(cloudflareIp.trim())) {
-    return cloudflareIp.trim();
-  }
-
-  const netlifyIp = request.headers["x-nf-client-connection-ip"];
-  if (typeof netlifyIp === "string" && isIP(netlifyIp.trim())) {
-    return netlifyIp.trim();
-  }
-
-  const forwardedFor = request.headers["x-forwarded-for"];
-  const rawForwarded = Array.isArray(forwardedFor)
-    ? forwardedFor[0]
-    : forwardedFor;
-  if (typeof rawForwarded === "string") {
-    const firstIp = rawForwarded.split(",")[0]?.trim();
-    if (firstIp && isIP(firstIp)) {
-      return firstIp;
-    }
-  }
-
-  if (request.ip && isIP(request.ip)) {
-    return request.ip;
-  }
-
-  return "unknown";
-}
+import { createApiToken } from "./services/token.service.js";
+import {
+  type ClientContext,
+  getClientIp,
+  getRequestContext,
+} from "./utils/client-ip.js";
 
 const app = express();
 const publicDirectory = path.resolve(process.cwd(), "public");
@@ -97,11 +73,10 @@ class LazyMemoryRateLimitStore implements Store {
   }
 }
 
-app.use(
-  "/api/",
-  rateLimit({
+function createApiRateLimiter(limit: number) {
+  return rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 60,
+    limit,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     store: new LazyMemoryRateLimitStore(),
@@ -109,11 +84,26 @@ app.use(
       const clientIp = getClientIp(request);
       return clientIp === "unknown" ? "unknown" : ipKeyGenerator(clientIp);
     },
-  }),
-);
+  });
+}
+
+const writeRateLimiter = createApiRateLimiter(15);
+
+app.use("/api/", createApiRateLimiter(60));
+app.use("/api/", (request, response, next) => {
+  if (
+    request.method === "POST" ||
+    request.method === "PUT" ||
+    request.method === "PATCH" ||
+    request.method === "DELETE"
+  ) {
+    return writeRateLimiter(request, response, next);
+  }
+  next();
+});
 type CoupleSide = "jayshree" | "nikhil";
 
-function buildInvitationViewModel(side: CoupleSide) {
+function buildInvitationViewModel(side: CoupleSide, clientContext: ClientContext) {
   const isNikhilFirst = side === "nikhil";
   const partnerOne = isNikhilFirst ? "Nikhil" : "Jayshree (Vaishnavi)";
   const partnerTwo = isNikhilFirst ? "Jayshree (Vaishnavi)" : "Nikhil";
@@ -138,6 +128,7 @@ function buildInvitationViewModel(side: CoupleSide) {
     partnerOneFullMr,
     partnerTwoFullMr,
     haldiVenueMr,
+    apiToken: createApiToken(clientContext),
     calendarTitleEncoded: encodeURIComponent(
       `${partnerOne} & ${partnerTwo} Wedding`,
     ),
@@ -148,15 +139,25 @@ app.use("/api", apiRouter);
 app.get("/", (_request, response) => {
   response.type("html").send(renderView("index", { layout: false }));
 });
-app.get("/jayshree", (_request, response) => {
+app.get("/jayshree", (request, response) => {
   response
     .type("html")
-    .send(renderView("jayshree", buildInvitationViewModel("jayshree")));
+    .send(
+      renderView(
+        "jayshree",
+        buildInvitationViewModel("jayshree", getRequestContext(request)),
+      ),
+    );
 });
-app.get("/nikhil", (_request, response) => {
+app.get("/nikhil", (request, response) => {
   response
     .type("html")
-    .send(renderView("nikhil", buildInvitationViewModel("nikhil")));
+    .send(
+      renderView(
+        "nikhil",
+        buildInvitationViewModel("nikhil", getRequestContext(request)),
+      ),
+    );
 });
 if (fs.existsSync(publicDirectory)) {
   app.use(

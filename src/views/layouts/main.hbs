@@ -1239,20 +1239,38 @@
       }
       tick();
       setInterval(tick, 1000);
+      let toastTimer = null;
       function toast(t) {
         const n = document.querySelector("#toast");
         n.textContent = t;
         n.classList.add("show");
-        setTimeout(() => n.classList.remove("show"), 2800);
+        if (toastTimer !== null) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          n.classList.remove("show");
+          toastTimer = null;
+        }, 4000);
       }
+      const API_TOKEN = "{{apiToken}}";
       async function api(path, options = {}) {
+        const { headers = {}, ...restOptions } = options;
         const response = await fetch(path, {
-          headers: { "Content-Type": "application/json" },
-          ...options,
+          ...restOptions,
+          headers: {
+            "Content-Type": "application/json",
+            ...(API_TOKEN ? { Authorization: `Bearer ${API_TOKEN}` } : {}),
+            ...headers,
+          },
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(data.error || TRANSLATIONS[currentLang].apiErrorFallback);
+          const copy = TRANSLATIONS[currentLang] || {};
+          if (data.code === "TOKEN_EXPIRED" && copy.sessionExpiredToast) {
+            throw new Error(copy.sessionExpiredToast);
+          }
+          if (data.code === "TOKEN_INVALID" && copy.sessionInvalidToast) {
+            throw new Error(copy.sessionInvalidToast);
+          }
+          throw new Error(data.error || copy.apiErrorFallback);
         }
         return data;
       }

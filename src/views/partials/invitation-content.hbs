@@ -199,6 +199,7 @@
   </div>
   <p data-i18n="rsvpPrompt">कृपया आपली उपस्थिती लवकरात लवकर कळवावी.</p>
   <form class="form" id="rsvpForm">
+    <input class="visually-hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <input required name="name" placeholder="आपले पूर्ण नाव" data-i18n-placeholder="rsvpNamePlaceholder" />
     <select name="attendance">
       <option value="joyfully accepts" data-i18n="rsvpAccept">आनंदाने उपस्थित राहणार</option>
@@ -268,6 +269,7 @@
 <section class="section guestbook guestbook-section">
   <h2 data-i18n="guestbookTitle">शुभेच्छा नोंदवही</h2>
   <form class="form guestbook-form" id="guestForm">
+    <input class="visually-hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <input required name="name" placeholder="आपले नाव*" data-i18n-placeholder="guestNamePlaceholder" />
     <textarea
       required
